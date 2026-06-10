@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortal Myth - Greek Mythology Combat Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Main Menu -->
+        <div id="mainMenu" class="screen active">
+            <div class="menu-content">
+                <h1 class="game-title">⚔️ MORTAL MYTH ⚔️</h1>
+                <p class="subtitle">Greek Mythology Combat</p>
+                <button class="btn btn-primary" onclick="startGame()">Start Battle</button>
+                <button class="btn btn-secondary" onclick="showCharacters()">View Characters</button>
+                <button class="btn btn-secondary" onclick="showCredits()">Credits</button>
+            </div>
+        </div>
+
+        <!-- Character Selection -->
+        <div id="characterSelect" class="screen">
+            <div class="select-content">
+                <h2>Select Your Character</h2>
+                <div id="characterGrid" class="character-grid"></div>
+                <button class="btn btn-primary" onclick="backToMenu()">Back</button>
+            </div>
+        </div>
+
+        <!-- Battle Screen -->
+        <div id="battleScreen" class="screen">
+            <div class="battle-arena">
+                <!-- Player 1 -->
+                <div class="fighter player1-side">
+                    <div class="character-name" id="p1Name"></div>
+                    <div class="character-image" id="p1Image">🗡️</div>
+                    <div class="character-title" id="p1Title"></div>
+                    <div class="stats">
+                        <div class="stat-bar">
+                            <label>HP:</label>
+                            <div class="bar-container">
+                                <div class="bar health-bar" id="p1HealthBar"></div>
+                            </div>
+                            <span id="p1HP"></span>
+                        </div>
+                        <div class="stat-bar">
+                            <label>Stamina:</label>
+                            <div class="bar-container">
+                                <div class="bar stamina-bar" id="p1StaminaBar"></div>
+                            </div>
+                            <span id="p1Stamina"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Battle Log -->
+                <div class="battle-log">
+                    <div class="log-title">⚡ Battle Log</div>
+                    <div id="battleLogContent" class="log-content"></div>
+                </div>
+
+                <!-- Player 2 -->
+                <div class="fighter player2-side">
+                    <div class="character-name" id="p2Name"></div>
+                    <div class="character-image" id="p2Image">🏹</div>
+                    <div class="character-title" id="p2Title"></div>
+                    <div class="stats">
+                        <div class="stat-bar">
+                            <label>HP:</label>
+                            <div class="bar-container">
+                                <div class="bar health-bar" id="p2HealthBar"></div>
+                            </div>
+                            <span id="p2HP"></span>
+                        </div>
+                        <div class="stat-bar">
+                            <label>Stamina:</label>
+                            <div class="bar-container">
+                                <div class="bar stamina-bar" id="p2StaminaBar"></div>
+                            </div>
+                            <span id="p2Stamina"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="battle-controls">
+                <button class="action-btn" id="attackBtn" onclick="playerAction('attack')">⚔️ Attack</button>
+                <button class="action-btn special" id="specialBtn" onclick="playerAction('special')">⚡ Special</button>
+                <button class="action-btn" id="defendBtn" onclick="playerAction('defend')">🛡️ Defend</button>
+                <button class="action-btn" id="healBtn" onclick="playerAction('heal')">❤️ Heal</button>
+            </div>
+
+            <button class="btn btn-secondary" onclick="backToMenu()" style="margin-top: 20px;">Back to Menu</button>
+        </div>
+
+        <!-- Battle End -->
+        <div id="battleEnd" class="screen">
+            <div class="end-content">
+                <h2 id="endTitle"></h2>
+                <div id="winnerInfo" class="winner-info"></div>
+                <button class="btn btn-primary" onclick="startGame()">Play Again</button>
+                <button class="btn btn-secondary" onclick="backToMenu()">Main Menu</button>
+            </div>
+        </div>
+
+        <!-- Characters Info -->
+        <div id="charactersInfo" class="screen">
+            <div class="info-content">
+                <h2>Greek Mythology Characters</h2>
+                <div id="charactersGrid" class="characters-grid"></div>
+                <button class="btn btn-primary" onclick="backToMenu()">Back</button>
+            </div>
+        </div>
+
+        <!-- Credits -->
+        <div id="creditsScreen" class="screen">
+            <div class="credits-content">
+                <h2>Credits</h2>
+                <p><strong>Mortal Myth</strong></p>
+                <p>A Greek Mythology Inspired Combat Game</p>
+                <br>
+                <p>Developed by: Copilot & sisyphe36</p>
+                <p>GitHub: github.com/sisyphe36/mortal-myth</p>
+                <br>
+                <p>⚔️ Featuring the legendary gods and heroes of Greek Mythology ⚔️</p>
+                <button class="btn btn-primary" onclick="backToMenu()">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="characters.js"></script>
+    <script src="combat.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
