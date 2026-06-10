@@ -1,0 +1,30 @@
+# Xcode
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xcworkspace
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Build files
+build/
+DerivedData/
+.DS_Store
+
+# Swift Package Manager
+.build/
+*.xcarchive
+.swiftpm/
+
+# CocoaPods
+Pods/
+*.podlock
+
+# IDE
+.vscode/
+*.swiftlint
+
+# OS
+.DS_Store
+Thumbs.db
